@@ -1,0 +1,631 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Torneo · Fase de Grupos (Quimey Pádel Low Cost)</title>
+  <style>
+    :root{
+      --bg:#0b1220;
+      --card:#0f1a2e;
+      --card2:#0c1628;
+      --txt:#e8eefc;
+      --muted:#a9b6d3;
+      --green:#21d07a;
+      --green2:#0fb86a;
+      --red:#ff4d4d;
+      --line:rgba(255,255,255,.08);
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius:18px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      background: radial-gradient(1000px 600px at 15% 10%, rgba(33,208,122,.18), transparent 55%),
+                  radial-gradient(800px 500px at 90% 0%, rgba(33,208,122,.10), transparent 55%),
+                  var(--bg);
+      color:var(--txt);
+    }
+    header{
+      padding:26px 18px 10px;
+      max-width: 1180px;
+      margin:0 auto;
+    }
+    .title{
+      display:flex; align-items:flex-end; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    }
+    h1{margin:0; font-size:22px; letter-spacing:.2px}
+    .subtitle{color:var(--muted); font-size:13px; margin-top:6px; line-height:1.35}
+    .pill{
+      display:inline-flex; gap:8px; align-items:center;
+      padding:8px 12px;
+      background: rgba(33,208,122,.10);
+      border:1px solid rgba(33,208,122,.22);
+      border-radius:999px;
+      color: var(--txt);
+      font-size:12px;
+      white-space:nowrap;
+    }
+    .dot{width:8px;height:8px;border-radius:50%; background:var(--green); box-shadow:0 0 0 4px rgba(33,208,122,.12)}
+    main{max-width:1180px; margin:0 auto; padding:10px 18px 42px}
+    .grid{
+      display:grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap:16px;
+    }
+    @media (max-width: 980px){ .grid{grid-template-columns:1fr} }
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,.03), transparent 60%),
+                  var(--card);
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .card .hd{
+      padding:14px 16px;
+      border-bottom:1px solid var(--line);
+      display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    }
+    .card .hd h2{
+      margin:0; font-size:14px; letter-spacing:.35px; text-transform:uppercase;
+      color: rgba(232,238,252,.92);
+    }
+    .card .bd{padding:14px 16px}
+    .row{display:flex; gap:10px; flex-wrap:wrap; align-items:center}
+    .btn{
+      appearance:none;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.06);
+      color: var(--txt);
+      padding:10px 12px;
+      border-radius:14px;
+      cursor:pointer;
+      font-weight:650;
+      font-size:13px;
+      transition: transform .06s ease, border-color .2s ease, background .2s ease;
+    }
+    .btn:hover{border-color: rgba(33,208,122,.35); background: rgba(33,208,122,.10)}
+    .btn:active{transform: translateY(1px)}
+    .btn.primary{
+      background: linear-gradient(180deg, rgba(33,208,122,.18), rgba(33,208,122,.10));
+      border-color: rgba(33,208,122,.35);
+    }
+    .btn.danger{
+      border-color: rgba(255,77,77,.35);
+      background: rgba(255,77,77,.10);
+    }
+    .tag{
+      display:inline-flex; align-items:center; gap:6px;
+      padding:6px 10px;
+      border-radius:999px;
+      font-size:12px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.05);
+      color:var(--muted);
+      white-space:nowrap;
+    }
+    .tag.good{border-color: rgba(33,208,122,.32); color: rgba(232,238,252,.92); background: rgba(33,208,122,.08)}
+    .tag.warn{border-color: rgba(255,208,0,.30); color: rgba(255,238,200,.92); background: rgba(255,208,0,.08)}
+    .tag.bad{border-color: rgba(255,77,77,.32); color: rgba(255,225,225,.95); background: rgba(255,77,77,.10)}
+    .help{color:var(--muted); font-size:12px; line-height:1.35; margin-top:10px}
+    .list{display:flex; flex-direction:column; gap:10px}
+    .pair{
+      display:grid;
+      grid-template-columns: 28px 1fr auto;
+      gap:10px;
+      align-items:center;
+      padding:10px 12px;
+      border-radius:16px;
+      border:1px solid rgba(255,255,255,.10);
+      background: linear-gradient(180deg, rgba(255,255,255,.03), transparent 60%), var(--card2);
+    }
+    .pair small{color:var(--muted); display:block; margin-top:2px}
+    .pair .actions{display:flex; gap:8px}
+    table{
+      width:100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      overflow:hidden;
+      border-radius:16px;
+      border:1px solid rgba(255,255,255,.10);
+      margin-top:10px;
+    }
+    thead th{
+      text-align:left;
+      font-size:12px;
+      color: var(--muted);
+      background: rgba(255,255,255,.04);
+      padding:10px 12px;
+      border-bottom:1px solid rgba(255,255,255,.08);
+    }
+    tbody td{
+      padding:10px 12px;
+      border-bottom:1px solid rgba(255,255,255,.06);
+      vertical-align:top;
+      font-size:13px;
+    }
+    tbody tr:last-child td{border-bottom:0}
+    .mono{font-variant-numeric: tabular-nums; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;}
+    .muted{color:var(--muted)}
+    .groups{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:12px;
+    }
+    @media (max-width: 1020px){ .groups{grid-template-columns:1fr} }
+    .gcard{
+      border-radius:18px;
+      border:1px solid rgba(255,255,255,.10);
+      background: linear-gradient(180deg, rgba(255,255,255,.03), transparent 55%), var(--card2);
+      overflow:hidden;
+    }
+    .gcard .gh{
+      padding:12px 14px;
+      border-bottom:1px solid rgba(255,255,255,.08);
+      display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;
+    }
+    .gcard .gh b{letter-spacing:.4px}
+    .gcard .gb{padding:12px 14px}
+    .autoBox{
+      margin-top:10px;
+      padding:10px 12px;
+      border-radius:14px;
+      border:1px dashed rgba(33,208,122,.35);
+      background: rgba(33,208,122,.08);
+      color: rgba(232,238,252,.92);
+      font-size:12px;
+      line-height:1.35;
+    }
+    @media print{
+      body{background:#fff;color:#000}
+      .btn, .pill, #adminCard{display:none!important}
+      .card{box-shadow:none}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="title">
+      <div>
+        <h1>Torneo · Fase de Grupos (Quimey Pádel Low Cost)</h1>
+        <div class="subtitle">
+          Grupos aleatorios con una regla: <b>un grupo queda con solo 2 parejas</b> y esas 2 <b>pasan automáticamente</b>.
+          Además: <b>Manuel</b> y <b>Camilo</b> <u>no pueden quedar en el mismo grupo</u>.
+        </div>
+      </div>
+      <div class="pill"><span class="dot"></span><span id="pillText">Listo</span></div>
+    </div>
+  </header>
+
+  <main>
+    <div class="grid">
+      <section class="card" id="adminCard">
+        <div class="hd">
+          <h2>1 · Parejas (editar / bajas de último momento)</h2>
+          <div class="row">
+            <button class="btn" id="btnLoad">Cargar lista</button>
+            <button class="btn primary" id="btnShuffle">Armar grupos al azar</button>
+          </div>
+        </div>
+        <div class="bd">
+          <div class="help">
+            • Desmarca una pareja para bajarla (no participa). • Eliminar la quita del torneo.<br/>
+            • Después toca <b>Armar grupos al azar</b>.
+          </div>
+          <div style="margin-top:12px" class="list" id="pairsList"></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="hd">
+          <h2>2 · Reglas y estado</h2>
+          <div class="row">
+            <span class="tag good" id="tagPairs">0 parejas</span>
+            <span class="tag" id="tagGroups">3 grupos</span>
+            <span class="tag warn" id="tagAuto">1 grupo con 2 parejas</span>
+          </div>
+        </div>
+        <div class="bd">
+          <div id="statusTag" class="tag warn">Arma los grupos para continuar.</div>
+          <div class="help" id="statusDetail" style="margin-top:10px"></div>
+          <div class="help" style="margin-top:12px">
+            Genero también el <b>calendario de partidos</b> de cada grupo (todos contra todos dentro del grupo).
+            El grupo de 2 parejas solo juega 1 partido (si quieres) pero <b>ambas pasan</b>.
+          </div>
+          <div class="row" style="margin-top:12px">
+            <button class="btn" id="btnCopy">Copiar grupos</button>
+            <button class="btn" id="btnPrint">Imprimir / PDF</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="card" style="margin-top:16px">
+      <div class="hd">
+        <h2>3 · Grupos + calendario (todos contra todos)</h2>
+        <div class="row muted" style="font-size:12px">Se crea 1 grupo de 2 y 2 grupos de 3 (con 8 parejas activas).</div>
+      </div>
+      <div class="bd" id="groupsWrap">
+        <div class="help muted">Aún no hay grupos. Toca “Armar grupos al azar”.</div>
+      </div>
+    </section>
+
+  </main>
+
+<script>
+const SAMPLE = [
+  {a:"Juan Carlos", b:"Hernán T.", active:true},
+  {a:"Jano", b:"Partner", active:true},
+  {a:"José Luis", b:"Benja", active:true},
+  {a:"Leonardo", b:"Gustavo", active:true},
+  {a:"Camilo", b:"Matías", active:true},
+  {a:"Abraham (drive)", b:"Juan", active:true},
+  {a:"Manuel", b:"PARTNER", active:true},
+  {a:"Cristóbal", b:"Partner", active:true},
+];
+
+let state = {
+  pairs: JSON.parse(JSON.stringify(SAMPLE)),
+  groups: null
+};
+
+const elPairsList = document.getElementById("pairsList");
+const elPill = document.getElementById("pillText");
+
+function pairName(p){ return `${p.a} – ${p.b}`; }
+
+function renderPairs(){
+  elPairsList.innerHTML = "";
+  state.pairs.forEach((p, idx)=>{
+    const row = document.createElement("div");
+    row.className = "pair";
+
+    const chk = document.createElement("input");
+    chk.type = "checkbox";
+    chk.checked = !!p.active;
+    chk.title = "Activa / baja";
+    chk.addEventListener("change", ()=>{
+      state.pairs[idx].active = chk.checked;
+      touchDirty();
+      renderPairs();
+    });
+
+    const mid = document.createElement("div");
+    const nm = document.createElement("div");
+    nm.style.fontWeight = "750";
+    nm.textContent = pairName(p);
+    const sm = document.createElement("small");
+    sm.textContent = p.active ? "Activa" : "Baja (no participa)";
+    mid.appendChild(nm);
+    mid.appendChild(sm);
+
+    mid.style.cursor = "text";
+    mid.addEventListener("dblclick", ()=>{
+      const a = prompt("Jugador 1", p.a);
+      if(a===null) return;
+      const b = prompt("Jugador 2", p.b);
+      if(b===null) return;
+      state.pairs[idx].a = a.trim() || p.a;
+      state.pairs[idx].b = b.trim() || p.b;
+      touchDirty();
+      renderPairs();
+    });
+
+    const actions = document.createElement("div");
+    actions.className = "actions";
+
+    const btnEdit = document.createElement("button");
+    btnEdit.className = "btn";
+    btnEdit.textContent = "Editar";
+    btnEdit.addEventListener("click", ()=>{
+      const a = prompt("Jugador 1", p.a);
+      if(a===null) return;
+      const b = prompt("Jugador 2", p.b);
+      if(b===null) return;
+      state.pairs[idx].a = a.trim() || p.a;
+      state.pairs[idx].b = b.trim() || p.b;
+      touchDirty();
+      renderPairs();
+    });
+
+    const btnDel = document.createElement("button");
+    btnDel.className = "btn danger";
+    btnDel.textContent = "Eliminar";
+    btnDel.addEventListener("click", ()=>{
+      state.pairs.splice(idx,1);
+      touchDirty();
+      renderPairs();
+    });
+
+    actions.appendChild(btnEdit);
+    actions.appendChild(btnDel);
+
+    row.appendChild(chk);
+    row.appendChild(mid);
+    row.appendChild(actions);
+    elPairsList.appendChild(row);
+  });
+
+  const active = state.pairs.filter(x=>x.active).length;
+  document.getElementById("tagPairs").textContent = `${active} parejas`;
+  elPill.textContent = `${active} parejas activas`;
+}
+
+function touchDirty(){
+  state.groups = null;
+  document.getElementById("groupsWrap").innerHTML = `<div class="help muted">Cambios detectados. Toca “Armar grupos al azar”.</div>`;
+  setStatus("warn", "Arma los grupos para continuar.", "");
+}
+
+/** =============================
+ *  Grupos aleatorios con:
+ *   - 1 grupo de 2 parejas (auto-clasifican)
+ *   - Manuel y Camilo NO en el mismo grupo
+ *  ============================= */
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]] = [a[j],a[i]];
+  }
+  return a;
+}
+
+function findIndexByName(teams, needle){
+  const low = needle.toLowerCase();
+  return teams.findIndex(t => t.name.toLowerCase().includes(low));
+}
+
+function makeGroups(teams){
+  // Con 8 equipos -> tamaños [3,3,2] en orden aleatorio de grupo
+  // Si cambia el # equipos por bajas, intenta adaptarse: crea 3 grupos igual, y uno de 2 si se puede.
+  const n = teams.length;
+  if(n < 4) return null;
+
+  // Objetivo base:
+  let sizes;
+  if(n === 8) sizes = [3,3,2];
+  else {
+    // Heurística: 3 grupos, y que el más chico sea 2 si posible.
+    // Distribuye para que la diferencia no sea >1.
+    const g = 3;
+    let base = Math.floor(n/g);
+    let rem = n % g;
+    sizes = Array.from({length:g}, ()=>base);
+    for(let i=0;i<rem;i++) sizes[i] += 1;
+    // fuerza un grupo de 2 si hay suficientes
+    // (si base es 1, no se puede)
+    const min = Math.min(...sizes);
+    if(min >= 3){
+      sizes[sizes.length-1] = 2;
+      // reequilibra quitando 1 al primero que tenga >=4
+      for(let i=0;i<sizes.length;i++){
+        if(sizes[i] >= 4){ sizes[i] -= 1; break; }
+      }
+    }
+    // si no existe 2, igual funcionará sin auto.
+  }
+
+  // Reintentos hasta cumplir restricción Manuel/Camilo
+  for(let tries=0; tries<2000; tries++){
+    const pool = shuffle(teams);
+
+    // orden aleatorio de grupos A/B/C
+    const groupLabels = shuffle(["A","B","C"]);
+    let cursor = 0;
+    const groups = [];
+    for(let gi=0; gi<sizes.length; gi++){
+      const size = sizes[gi];
+      const slice = pool.slice(cursor, cursor+size);
+      cursor += size;
+      groups.push({label: groupLabels[gi], teams: slice});
+    }
+
+    // si sobran por tamaños raros, reparte
+    while(cursor < pool.length){
+      groups.sort((x,y)=>x.teams.length - y.teams.length);
+      groups[0].teams.push(pool[cursor++]);
+    }
+
+    // Restricción: Manuel y Camilo NO en mismo grupo
+    const gOf = (sub)=> groups.findIndex(g => g.teams.some(t => t.name.toLowerCase().includes(sub)));
+    const gManuel = gOf("manuel");
+    const gCamilo = gOf("camilo");
+    if(gManuel !== -1 && gCamilo !== -1 && gManuel === gCamilo) continue;
+
+    // elegir grupo de 2 (si hay)
+    let two = groups.find(g => g.teams.length === 2);
+    if(!two){
+      // si no hay, intenta crear uno moviendo un equipo desde el grupo más grande (>=4)
+      const big = groups.slice().sort((a,b)=>b.teams.length-a.teams.length)[0];
+      if(big.teams.length >= 4){
+        const candidate = big.teams.pop();
+        // ponerlo en el grupo más chico para dejar big con -1
+        groups.sort((a,b)=>a.teams.length-b.teams.length);
+        // fuerza que el más chico quede con 2 si era 3? no.
+        // mejor: crear "two" con 2 sacando a otro de un grupo
+        // (si n != 8, no prometemos siempre)
+        big.teams.push(candidate);
+      }
+    }
+
+    // Marca auto clasificados si grupo de 2
+    groups.forEach(g=>{
+      g.auto = (g.teams.length === 2);
+    });
+
+    return groups.sort((a,b)=>a.label.localeCompare(b.label));
+  }
+  return null;
+}
+
+function roundRobinMatches(teamNames){
+  // devuelve lista de partidos únicos (i<j)
+  const res = [];
+  for(let i=0;i<teamNames.length;i++){
+    for(let j=i+1;j<teamNames.length;j++){
+      res.push([teamNames[i], teamNames[j]]);
+    }
+  }
+  return res;
+}
+
+function setStatus(kind, title, detail){
+  const st = document.getElementById("statusTag");
+  st.className = "tag " + (kind==="good"?"good":kind==="bad"?"bad":"warn");
+  st.textContent = title;
+  document.getElementById("statusDetail").textContent = detail || "";
+}
+
+/** =============================
+ *  Render grupos
+ *  ============================= */
+function renderGroups(groups){
+  if(!groups){
+    setStatus("bad","No se pudo armar grupos","Revisa que haya al menos 4 parejas activas.");
+    return;
+  }
+  state.groups = groups;
+
+  const active = state.pairs.filter(x=>x.active).length;
+  const two = groups.find(g=>g.auto);
+  const twoLabel = two ? `Grupo ${two.label}` : "—";
+  document.getElementById("tagGroups").textContent = `${groups.length} grupos`;
+  document.getElementById("tagAuto").textContent = two ? `${twoLabel} (2 parejas)` : `Sin grupo de 2`;
+
+  // validación Manuel/Camilo
+  const groupOf = (sub)=> groups.find(g => g.teams.some(t=>t.name.toLowerCase().includes(sub)))?.label;
+  const man = groupOf("manuel");
+  const cam = groupOf("camilo");
+  const ok = (!man || !cam || man !== cam);
+
+  if(ok){
+    setStatus("good","Grupos listos ✅", `Auto-clasifican: ${two ? twoLabel : "ninguno"}. Manuel: ${man||"—"} · Camilo: ${cam||"—"}.`);
+  }else{
+    setStatus("bad","Regla rota ❗", "Manuel y Camilo quedaron en el mismo grupo. Re-aleatoriza.");
+  }
+
+  const wrap = document.getElementById("groupsWrap");
+  wrap.innerHTML = "";
+
+  const grid = document.createElement("div");
+  grid.className = "groups";
+
+  groups.forEach(g=>{
+    const gc = document.createElement("div");
+    gc.className = "gcard";
+    const head = document.createElement("div");
+    head.className = "gh";
+    head.innerHTML = `<b>GRUPO ${g.label}</b> ${g.auto ? `<span class="tag good">2 parejas · pasan automático</span>` : `<span class="tag">Todos vs Todos</span>`}`;
+    const body = document.createElement("div");
+    body.className = "gb";
+
+    const names = g.teams.map(t=>t.name);
+    body.innerHTML += `<div class="help" style="margin-top:0"><span class="mono">${g.teams.length}</span> parejas</div>`;
+
+    // lista
+    const ul = document.createElement("div");
+    ul.className = "list";
+    ul.style.marginTop = "10px";
+    names.forEach((nm, i)=>{
+      const d = document.createElement("div");
+      d.className = "pair";
+      d.innerHTML = `<div class="mono">${i+1}</div><div><div style="font-weight:800">${nm}</div></div><div></div>`;
+      ul.appendChild(d);
+    });
+    body.appendChild(ul);
+
+    // calendario
+    const matches = roundRobinMatches(names);
+    const tbl = document.createElement("table");
+    tbl.innerHTML = `
+      <thead><tr><th class="mono">Partido</th><th>Dupla 1</th><th>Dupla 2</th></tr></thead>
+      <tbody></tbody>
+    `;
+    const tb = tbl.querySelector("tbody");
+    matches.forEach((m, i)=>{
+      const tr = document.createElement("tr");
+      tr.innerHTML = `<td class="mono">${i+1}</td><td>${m[0]}</td><td>${m[1]}</td>`;
+      tb.appendChild(tr);
+    });
+    body.appendChild(tbl);
+
+    if(g.auto){
+      const box = document.createElement("div");
+      box.className = "autoBox";
+      box.innerHTML = `✅ <b>Pasan automáticamente</b> las 2 parejas de este grupo (por tener solo 2 parejas).<br/>
+      Si igual quieren jugar, el calendario muestra su partido (1 solo).`;
+      body.appendChild(box);
+    }
+
+    gc.appendChild(head);
+    gc.appendChild(body);
+    grid.appendChild(gc);
+  });
+
+  wrap.appendChild(grid);
+  elPill.textContent = `${active} parejas · Grupos listos`;
+}
+
+function groupsToText(groups){
+  if(!groups) return "";
+  const lines = [];
+  groups.forEach(g=>{
+    lines.push(`GRUPO ${g.label}${g.auto ? " (2 parejas · pasan automático)" : ""}`);
+    g.teams.forEach((t,i)=> lines.push(`  ${i+1}) ${t.name}`));
+    const names = g.teams.map(t=>t.name);
+    const matches = roundRobinMatches(names);
+    lines.push("  Partidos:");
+    matches.forEach((m,i)=> lines.push(`    ${i+1}) ${m[0]} vs ${m[1]}`));
+    lines.push("");
+  });
+  return lines.join("\n");
+}
+
+/** =============================
+ *  Eventos
+ *  ============================= */
+document.getElementById("btnLoad").addEventListener("click", ()=>{
+  state.pairs = JSON.parse(JSON.stringify(SAMPLE));
+  renderPairs();
+  touchDirty();
+});
+
+document.getElementById("btnShuffle").addEventListener("click", ()=>{
+  const teams = state.pairs.filter(p=>p.active).map(p=>({name: `${p.a} – ${p.b}`}));
+  const groups = makeGroups(teams);
+  renderGroups(groups);
+});
+
+document.getElementById("btnCopy").addEventListener("click", async ()=>{
+  const txt = groupsToText(state.groups);
+  if(!txt){
+    alert("Primero arma los grupos.");
+    return;
+  }
+  try{
+    await navigator.clipboard.writeText(txt);
+    alert("Copiado ✅");
+  }catch(e){
+    const ta = document.createElement("textarea");
+    ta.value = txt;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand("copy");
+    ta.remove();
+    alert("Copiado ✅");
+  }
+});
+
+document.getElementById("btnPrint").addEventListener("click", ()=> window.print());
+
+/** =============================
+ *  Init
+ *  ============================= */
+renderPairs();
+touchDirty();
+</script>
+</body>
+</html>
